@@ -1,0 +1,51 @@
+﻿@model StudentManagementSystem.Models.ViewModels.StudentListViewModel
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Students (Age > 18 by default)</h2>
+
+
+    <form method="get" asp-action="Index" asp-controller="Students" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search by name" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <div class="alert alert-info">
+        <p class="mb-1"><strong>Total Students in DB:</strong> @Model.TotalCount</p>
+        @if (string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <p class="mb-0"><strong>Shown (Age > 18):</strong> @Model.AdultCount</p>
+        }
+    </div>
+
+    <p>
+        <a asp-action="Create" class="btn btn-success">➕ Add New Student</a>
+    </p>
+
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (StudentManagementSystem.Models.Student s in Model.Students)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.FirstName</td>
+                    <td>@s.LastName</td>
+                    <td>@s.Email</td>
+                    <td>@s.Age</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
